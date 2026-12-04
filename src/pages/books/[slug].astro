@@ -22,6 +22,13 @@ const cover =
         height: 900,
       }
     : book.cover;
+
+const releaseDate = new Date(`${book.releaseDate}T00:00:00Z`);
+const releaseDay = releaseDate.getUTCDate();
+const releaseDaySuffix =
+  releaseDay % 100 >= 11 && releaseDay % 100 <= 13 ? 'th' : (['th', 'st', 'nd', 'rd'][releaseDay % 10] ?? 'th');
+const releaseMonth = new Intl.DateTimeFormat('en-US', { month: 'long', timeZone: 'UTC' }).format(releaseDate);
+const releaseLabel = `Coming ${releaseMonth} ${releaseDay}${releaseDaySuffix}, ${releaseDate.getUTCFullYear()}`;
 ---
 
 <Layout
@@ -52,24 +59,22 @@ const cover =
 
         <div class="actions">
           {
-            book.slug === 'gods-and-monsters' ? (
-              <>
-                {book.buyLinks
-                  .filter((buy) => buy.retailer === 'Amazon' || buy.retailer === 'Books2Read')
-                  .map((buy) => (
-                    <a class="btn btn-secondary" href={buy.url} target="_blank" rel="noopener noreferrer">
-                      {buy.retailer === 'Books2Read' ? 'Pre-order' : 'Amazon Pre-order'}
-                    </a>
-                  ))}
-                <a class="btn btn-secondary" href={`/books/${book.slug}/preview`} hidden>
-                  Preview
+            book.buyLinks
+              .filter((buy) => buy.retailer === 'Amazon' || buy.retailer === 'Books2Read')
+              .map((buy) => (
+                <a class="btn btn-secondary" href={buy.url} target="_blank" rel="noopener noreferrer">
+                  {buy.retailer === 'Books2Read' ? 'Pre-order' : 'Amazon Pre-order'}
                 </a>
-                <span class="meta">Coming February 9th, 2027</span>
-              </>
-            ) : (
-              <span class="meta">Coming Soon</span>
+              ))
+          }
+          {
+            book.slug === 'gods-and-monsters' && (
+              <a class="btn btn-secondary" href={`/books/${book.slug}/preview`} hidden>
+                Preview
+              </a>
             )
           }
+          <span class="meta">{releaseLabel}</span>
         </div>
       </div>
     </div>

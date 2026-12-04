@@ -55,7 +55,7 @@ export const books = [
     releaseDate: '2027-07-06',
 
     buyLinks: [
-      { retailer: 'Amazon', url: 'https://www.amazon.com/gp/product/B0H844WRRF?ref_=dbs_m_mng_rwt_calw_tkin_1&storeType=ebooks' },
+      { retailer: 'Amazon', url: 'https://www.amazon.com/Watchers-Dark-Godfire-Book-2-ebook/dp/B0H844WRRF?crid=3CXPC8TMAEDAP&dib=eyJ2IjoiMSJ9.I73Iy_Hpc1SWkWPIlVLN6BSwcOuu0U4sAQpi1N8qPhRnzU9Rchb7M4lCiilx4xuhe75xI40Cv4Vja8Nxae7gBePCwwpfKHguOAAU4TPbzhOLEvqRzcZnBUfOz2IPpB-4LauWKqqH3MmSFrg5npw4FVkVxN9evsiroLzQif3RGpUaXoPhlj9GS5qYvvrsfV36kU1ys7KcOd0Jn5Rjxyos56fvccOEUZuMAt-oAnuH0Rw.VIyF0RXEKPCLq8d5zJuTrw6ERjT7kSZhHLRi7hoySuM&dib_tag=se&keywords=Watchers+in+the+dark&qid=1796350154&sprefix=watchers+in+the+dark%2Caps%2C192&sr=8-3' },
       { retailer: 'Goodreads', url: 'https://www.goodreads.com/book/show/247551899-watchers-in-the-dark' },
       { retailer: 'Bookshop.org', url: 'https://bookshop.org/p/books/watchers-in-the-dark-the-godfire-series-2-patrick-o-dell/0d94d37dd493439f' },
     ],
@@ -88,6 +88,7 @@ export const books = [
     releaseDate: '2027-10-12',
 
     buyLinks: [
+      { retailer: 'Amazon', url: 'https://www.amazon.com/gp/product/B0HPHFYG7Q?ref_=dbs_m_mng_rwt_calw_tkin_2&storeType=ebooks&qid=1796350154&sr=8-3' },
       { retailer: 'Goodreads', url: 'https://www.goodreads.com/book/show/247552095-the-dream-eater-s-bargain' },
       { retailer: 'Bookshop.org', url: 'https://bookshop.org/p/books/the-dream-eater-s-bargain-the-godfire-series-3-patrick-o-dell/13f0b72655584a52?ean=9798233432835&bkshp-astro=t' },
     ],
