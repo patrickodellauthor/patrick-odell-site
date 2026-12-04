@@ -1,77 +1,64 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import { getCollection } from 'astro:content';
+import { getSubstackPosts } from '../../utils/substack';
 
-const posts = await getCollection('post');
-
-function estimateReadingTime(body: string) {
-  const wordsPerMinute = 200;
-  const words = body.split(/\s+/).length;
-  return Math.max(1, Math.round(words / wordsPerMinute));
-}
+const { posts, unavailable } = await getSubstackPosts();
 ---
 
 <Layout
   metadata={{
-    title: 'Blog | Patrick O’Dell',
-    description: 'Urban fantasy writing, worldbuilding insights, and updates from Patrick O’Dell.',
+    title: 'Writing | Patrick O’Dell',
+    description: 'Writing, worldbuilding, and updates from Patrick O’Dell on Substack.',
   }}
 >
   <section class="blog-page">
     <div class="container">
       <header class="header">
-        <h1>Blog</h1>
-        <p>Stories, worldbuilding notes, and behind-the-scenes writing from my urban fantasy universe.</p>
+        <h1>Writing &amp; Updates</h1>
+        <p>Stories, worldbuilding notes, and behind-the-scenes writing from my Substack.</p>
+        <a
+          class="subscribe-link"
+          href="https://patrickodellauthor.substack.com/subscribe"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Subscribe on Substack
+        </a>
       </header>
 
       <div class="posts-grid">
         {
-          posts
-            .filter((post) => !post.data.draft)
-            .sort((a, b) => {
-              const aDate = a.data.publishDate ? new Date(a.data.publishDate).getTime() : 0;
-              const bDate = b.data.publishDate ? new Date(b.data.publishDate).getTime() : 0;
-              return bDate - aDate;
-            })
-            .map((post) => {
-              const readingTime = estimateReadingTime(post.body ?? '');
+          posts.map((post) => (
+            <article class="post-card">
+              <a class="post-link" href={post.url} target="_blank" rel="noreferrer">
+                <header class="post-header">
+                  <h2>{post.title}</h2>
+                  {post.excerpt && <p class="excerpt">{post.excerpt}</p>}
+                </header>
 
-              return (
-                <article class="post-card">
-                  <a href={`/blog/${post.id}`} class="post-link">
-                    <header class="post-header">
-                      <h2>{post.data.title}</h2>
-
-                      {post.data.excerpt && <p class="excerpt">{post.data.excerpt}</p>}
-                    </header>
-
-                    <footer class="post-meta">
-                      <div class="meta-row">
-                        {post.data.publishDate && (
-                          <time datetime={post.data.publishDate.toISOString()}>
-                            {new Date(post.data.publishDate).toLocaleDateString()}
-                          </time>
-                        )}
-
-                        <span class="dot">•</span>
-
-                        <span>{readingTime} min read</span>
-                      </div>
-
-                      {post.data.tags && post.data.tags.length > 0 && (
-                        <div class="tags">
-                          {post.data.tags.slice(0, 3).map((tag) => (
-                            <span class="tag">{tag}</span>
-                          ))}
-                        </div>
-                      )}
-                    </footer>
-                  </a>
-                </article>
-              );
-            })
+                {post.publishedAt && (
+                  <footer class="post-meta">
+                    <time datetime={post.publishedAt.toISOString()}>{post.publishedAt.toLocaleDateString()}</time>
+                  </footer>
+                )}
+              </a>
+            </article>
+          ))
         }
       </div>
+
+      {
+        posts.length === 0 && (
+          <p class="feed-message">
+            {unavailable
+              ? 'The Substack feed is temporarily unavailable. Visit Substack to read the latest posts.'
+              : 'No posts found. Visit Substack to read more.'}{' '}
+            <a href="https://patrickodellauthor.substack.com/" target="_blank" rel="noreferrer">
+              Open Patrick’s Substack
+            </a>
+          </p>
+        )
+      }
     </div>
   </section>
 </Layout>
@@ -103,15 +90,19 @@ function estimateReadingTime(body: string) {
     font-size: 1.05rem;
   }
 
-  /* ================= BLOG GRID ================= */
+  .subscribe-link {
+    display: inline-block;
+    margin-top: 20px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
 
   .posts-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 28px;
+    margin-top: 40px;
   }
-
-  /* ================= CARD ================= */
 
   .post-card {
     border-radius: 14px;
@@ -137,8 +128,6 @@ function estimateReadingTime(body: string) {
     height: 100%;
   }
 
-  /* ================= HEADER ================= */
-
   .post-header h2 {
     font-size: 1.25rem;
     margin-bottom: 10px;
@@ -151,8 +140,6 @@ function estimateReadingTime(body: string) {
     line-height: 1.5;
   }
 
-  /* ================= META ================= */
-
   .post-meta {
     margin-top: auto;
     padding-top: 16px;
@@ -160,30 +147,13 @@ function estimateReadingTime(body: string) {
     opacity: 0.7;
   }
 
-  .meta-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 10px;
+  .feed-message {
+    margin-top: 40px;
+    text-align: center;
   }
 
-  .dot {
-    opacity: 0.4;
-  }
-
-  /* ================= TAGS ================= */
-
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .tag {
-    font-size: 0.75rem;
-    padding: 4px 8px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+  .feed-message a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 </style>
