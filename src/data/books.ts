@@ -22,7 +22,7 @@ export const books = [
     releaseDate: '2027-02-09',
 
     buyLinks: [
-      { retailer: 'Amazon', url: 'https://www.amazon.com/Gods-Monsters-Godfire-Book-1-ebook/dp/B0GMKJFHQ8/ref=sr_1_5?dib=eyJ2IjoiMSJ9.Y1o0jvZQAxXXOtI85f2qFgzdL3R3wKhsmcMyaulKaYIXSVEOYulCYI9y65ZryCECAwxLQWnVZqVH-k1fUX4VqA.RJFPbMJDoL54ywMTq0ek_0R9j3vxvzVfPGM-0Dx7IGs&dib_tag=se&qid=1783991695&refinements=p_27%3APatrick+O%27Dell&s=digital-text&sr=1-5&text=Patrick+O%27Dell' },
+      { retailer: 'Amazon', url: 'https://www.amazon.com/dp/B0GMKJFHQ8?lv=shuf&language=zh_TW&channelId=500&plpRedirect=mhFallback' },
       { retailer: 'Books2Read', url: 'https://books2read.com/u/bzzZ9n' },
       { retailer: 'Goodreads', url: 'https://www.goodreads.com/book/show/243958513-gods-and-monsters' },
       { retailer: 'Bookshop.org', url: 'https://bookshop.org/p/books/gods-and-monsters-the-godfire-series-1-patrick-o-dell/f52b62d8d788c1b4?ean=9798232758400' },

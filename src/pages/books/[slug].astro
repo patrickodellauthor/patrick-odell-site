@@ -48,18 +48,28 @@ const cover =
         <h1>{book.title}</h1>
         <p class="series">{book.series}</p>
 
-       {book.blurb.map((line) => <p class="blurb" set:html={line} />)}
+        {book.blurb.map((line) => <p class="blurb" set:html={line} />)}
 
         <div class="actions">
           {
-            book.status === 'Coming Soon' ? (
+            book.slug === 'gods-and-monsters' ? (
               <>
-                <a class="btn btn-primary" href="#">
-                  Buy / Preorder
-                </a>
+                {book.buyLinks
+                  .filter((buy) => buy.retailer === 'Amazon' || buy.retailer === 'Books2Read')
+                  .map((buy) => (
+                    <a
+                      class={buy.retailer === 'Amazon' ? 'btn btn-primary' : 'btn btn-secondary'}
+                      href={buy.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {buy.retailer === 'Books2Read' ? 'Universal Pre-order' : 'Amazon Pre-order'}
+                    </a>
+                  ))}
                 <a class="btn btn-secondary" href={`/books/${book.slug}/preview`}>
                   Preview
                 </a>
+                <span class="meta">Coming February 9th, 2027</span>
               </>
             ) : (
               <span class="meta">Coming Soon</span>
