@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { books } from '../data/books';
 ---
 
 <Layout metadata={{ title: 'FAQ | Patrick O’Dell' }}>
@@ -21,8 +22,8 @@ import Layout from '../layouts/Layout.astro';
         <p>
           I wanted to write about someone who was flawed but refused to let that define them. Elias was dealt a terrible
           hand, but he still chooses to get up every day and tries to leave the world a little better than he found it.
-          The Godfire Series is, at its heart, a story about perseverance, loss, and the difficult choice to do the right
-          thing when every easier path points in the opposite direction.
+          The Godfire Series is, at its heart, a story about perseverance, loss, and the difficult choice to do the
+          right thing when every easier path points in the opposite direction.
         </p>
       </div>
 
@@ -38,8 +39,8 @@ import Layout from '../layouts/Layout.astro';
       <div class="item">
         <h3>Do I need to read the books in order?</h3>
         <p>
-          Yes. While each book has its own story, The Godfire Series is one continuous narrative, and you'll get the most
-          out of the series by starting with Gods and Monsters.
+          Yes. While each book has its own story, The Godfire Series is one continuous narrative, and you'll get the
+          most out of the series by starting with Gods and Monsters.
         </p>
       </div>
 
@@ -50,7 +51,24 @@ import Layout from '../layouts/Layout.astro';
 
       <div class="item">
         <h3>Where can I buy your books?</h3>
-        <p></p>
+        <ol class="book-list">
+          {
+            books.map((book) => (
+              <li class="book-list-item">
+                <h4>{book.title}</h4>
+                <ul class="retailer-list">
+                  {book.buyLinks.map((buy) => (
+                    <li>
+                      <a href={buy.url} target="_blank" rel="noopener noreferrer">
+                        {buy.retailer}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))
+          }
+        </ol>
       </div>
 
       <div class="item">
@@ -139,6 +157,27 @@ import Layout from '../layouts/Layout.astro';
   .item {
     padding: 16px 0;
     border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  }
+
+  .book-list {
+    padding-left: 24px;
+  }
+
+  .book-list-item {
+    margin-top: 16px;
+  }
+
+  .book-list-item h4 {
+    margin: 0 0 8px;
+  }
+
+  .retailer-list {
+    padding-left: 20px;
+  }
+
+  .retailer-list a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   p {
